@@ -1,6 +1,6 @@
-# ❄️ snow-overlay (`itsnowsinside`)
+# snow-overlay (`itsnowsinside`)
 
-> Windows için %100 saf ve idiyomatik Rust ile yazılmış; ışık hızında, ultra hafif, anti-cheat dostu **144 Hz** masaüstü kar yağışı katmanı.
+> Windows için %100 saf Rust ile yazılmış ışık hızında, ultra hafif, anti-cheat dostu **144 Hz** masaüstü kar yağışı katmanı. Ben benim bilgisayarım 1920x1080 144Hz için ayarladım, çözünürlük değiştiğinde problem yaşanacağını sanmıyorum. 60FPS'in altında çalışmasın yeterli ayrıca 1920x1080'in altına inmeyin, örneğin 1440x900 veya 1366x768 gibi çözünürlüklerde beklendiği gibi çalışmayabiliyor.
 
 [![Rust](https://img.shields.io/badge/Dil-%25100_Saf_Rust-orange.svg?style=flat&logo=rust)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows_10%2F11_x64-0078D6.svg?style=flat&logo=windows)](https://github.com/herkunftrlx/snow-overlay)
@@ -11,22 +11,22 @@
 
 ---
 
-## ✨ Özellikler
+## Özellikler
 
-- **🎯 %100 Tıklama Geçiren (`WS_EX_TRANSPARENT`):** Fare tıklamaları ve klavye tuşları doğrudan alttaki pencereye geçer. Sıfır giriş gecikmesi, sıfır fare engeli.
-- **🛡️ Anti-Cheat Dostu:** Sıfır DLL enjeksiyonu, sıfır Direct3D/Vulkan kancalaması (hook), sıfır süreç belleği müdahalesi. Oyunlardan tamamen bağımsızdır ve yalnızca Windows Masaüstü Pencere Yöneticisi (DWM) içinde çalışır.
-- **🚀 144 Hz E-Spor Akıcılığı:** Yüksek hassasiyetli `timeBeginPeriod(1)` 1 ms sistem zamanlayıcısı ve delta-time tabanlı kesintisiz alt-piksel fiziğiyle akıcı çizim sunar.
-- **⚡ Ultra Hafif:**
+- ** %100 Tıklama Geçiren (`WS_EX_TRANSPARENT`):** Fare tıklamaları ve klavye tuşları doğrudan alttaki pencereye geçer. Sıfır giriş gecikmesi, sıfır fare engeli.
+- ** Anti-Cheat Dostu:** Sıfır DLL enjeksiyonu, sıfır Direct3D/Vulkan kancalaması (hook), sıfır süreç belleği müdahalesi. Oyunlardan tamamen bağımsızdır ve yalnızca Windows Masaüstü Pencere Yöneticisi (DWM) içinde çalışır.
+- ** 144 Hz E-Spor Akıcılığı:** Yüksek hassasiyetli `timeBeginPeriod(1)` 1 ms sistem zamanlayıcısı ve delta-time tabanlı kesintisiz alt-piksel fiziğiyle akıcı çizim sunar.
+- ** Ultra Hafif:**
   - İkili boyut: **~145 KB**
   - RAM kullanımı: **~10 MB**
   - CPU kullanımı: **<%0.1**
-- **📊 Ekranda Gerçek Zamanlı FPS Sayacı:** Sağ üst köşede açılıp kapatılabilen net, yeşil FPS göstergesi sunar.
-- **🖥️ Çoklu Monitör Desteği:** Tek kısayolla Birincil Monitör (**144 Hz** kilidi) ile tüm sanal masaüstü (çift ekran) arasında anında geçiş yapabilirsiniz.
-- **🌬️ Doğal Rüzgâr Salınımı:** Gerçekçi derinlik katmanları, farklı düşüş hızları ve yumuşak sinüs dalgası yatay salınım.
+- ** Ekranda Gerçek Zamanlı FPS Sayacı:** Sağ üst köşede açılıp kapatılabilen net, yeşil FPS göstergesi sunar.
+- ** Çoklu Monitör Desteği:** Tek kısayolla Birincil Monitör (**144 Hz** kilidi) ile tüm sanal masaüstü (çift ekran) arasında anında geçiş yapabilirsiniz.
+- ** Doğal Rüzgâr Salınımı:** Gerçekçi derinlik katmanları, farklı düşüş hızları ve yumuşak sinüs dalgası yatay salınım.
 
 ---
 
-## ⌨️ Genel Kısayollar
+## Genel Kısayollar
 
 | Kısayol | İşlem |
 |---|---|
@@ -39,7 +39,7 @@
 
 ---
 
-## 🛠️ Derleme ve Çalıştırma
+## Derleme ve Çalıştırma
 
 ### Seçenek 1: Taşınabilir İkili (Portable)
 [**Releases**](https://github.com/herkunftrlx/snow-overlay/releases) sayfasından güncel `snow-overlay.exe` (veya `snow-overlay-windows-x64.zip`) dosyasını indirin ve doğrudan çalıştırın.
@@ -64,7 +64,7 @@ cargo build --release
 
 ---
 
-## 🎮 Oyun Notları (Rocket League, Apex vb.)
+## Oyun Notları (Rocket League, Apex vb.)
 
 Kar yağışını oyunların üzerinde görebilmek için:
 - Oyununuzun görüntü modunu **Borderless Windowed (Çerçevesiz Tam Ekran / Pencereli Tam Ekran)** olarak ayarlayın.
@@ -72,7 +72,7 @@ Kar yağışını oyunların üzerinde görebilmek için:
 
 ---
 
-## 🔐 Doğrulama (SHA-256 ve Derleme Kanıtı)
+## Doğrulama (SHA-256 ve Derleme Kanıtı)
 
 Her resmi Windows sürüm ikilisi, doğrudan bu deponun kaynak kodundan GitHub Actions (`windows-latest`) üzerinde derlenir; `SHA256SUMS.txt` dosyası ve kriptografik **GitHub Build Provenance Attestation** ile yayımlanır:
 
@@ -86,6 +86,6 @@ gh attestation verify .\snow-overlay.exe --repo herkunftrlx/snow-overlay
 
 ---
 
-## 📜 Lisans
+## Lisans
 
 [MIT Lisansı](LICENSE) altında lisanslanmıştır.
