@@ -1,6 +1,10 @@
+<img width="1919" height="1079" alt="Ekran görüntüsü 2026-12-04 011111" src="https://github.com/user-attachments/assets/143e00e4-aa1c-415b-a3b9-cf256135d8ae" />
+<img width="1919" height="1079" alt="Ekran görüntüsü 2026-12-04 011105" src="https://github.com/user-attachments/assets/f4cbd4af-a250-4809-8c44-0897bdee9c8d" />
+
 # snow-overlay (`itsnowsinside`)
 
 > Windows için %100 saf Rust ile yazılmış ışık hızında, ultra hafif, anti-cheat dostu **144 Hz** masaüstü kar yağışı katmanı. Ben benim bilgisayarım 1920x1080 144Hz için ayarladım, çözünürlük değiştiğinde problem yaşanacağını sanmıyorum. 60FPS'in altında çalışmasın yeterli ayrıca 1920x1080'in altına inmeyin, örneğin 1440x900 veya 1366x768 gibi çözünürlüklerde beklendiği gibi çalışmayabiliyor.
+> Özellikle ek ayrı bir uygulama gibi değil de Terminal üzerinden çalışacak şekilde ayarladım, açılan pencereyi kapattığınızda kar yağması da kapanıyor, Taşınabilir (Portable) bir kullanım sunmak istedim.
 
 [![Rust](https://img.shields.io/badge/Dil-%25100_Saf_Rust-orange.svg?style=flat&logo=rust)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows_10%2F11_x64-0078D6.svg?style=flat&logo=windows)](https://github.com/herkunftrlx/snow-overlay)
