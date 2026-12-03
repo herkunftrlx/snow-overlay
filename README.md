@@ -1,73 +1,91 @@
 # ❄️ snow-overlay (`itsnowsinside`)
 
-> A blazingly fast, lightweight, anti-cheat safe 144Hz desktop snowfall overlay for Windows, written in 100% pure idiomatic Rust.
+> Windows için %100 saf ve idiyomatik Rust ile yazılmış; ışık hızında, ultra hafif, anti-cheat dostu **144 Hz** masaüstü kar yağışı katmanı.
 
-[![Rust](https://img.shields.io/badge/Rust-1.80%2B-orange.svg?style=flat&logo=rust)](https://www.rust-lang.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows-blue.svg?style=flat&logo=windows)](https://microsoft.com/windows)
-[![Performance](https://img.shields.io/badge/FPS-144Hz%20Locked-brightgreen.svg)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Dil-%25100_Saf_Rust-orange.svg?style=flat&logo=rust)](https://www.rust-lang.org/)
+[![Platform](https://img.shields.io/badge/Platform-Windows_10%2F11_x64-0078D6.svg?style=flat&logo=windows)](https://github.com/herkunftrlx/snow-overlay)
+[![Performance](https://img.shields.io/badge/FPS-144_Hz_Kilitli-brightgreen.svg)](https://github.com/herkunftrlx/snow-overlay)
+[![License: MIT](https://img.shields.io/badge/Lisans-MIT-blue.svg)](LICENSE)
 
-`snow-overlay` brings gentle, calming, cinematic falling snow directly to your Windows desktop. It floats on top of all windows (including IDEs, browsers, and borderless windowed games like Rocket League) without taking focus or intercepting clicks.
-
----
-
-## ✨ Features
-
-- **🎯 100% Click-Through (`WS_EX_TRANSPARENT`):** Mouse clicks and keyboard strokes pass straight through to whatever window is underneath. Zero input lag, zero mouse obstruction.
-- **🛡️ Anti-Cheat Safe:** Zero DLL injection, zero D3D/Vulkan hooking, zero process memory manipulation. Completely external to games—runs purely within Windows Desktop Window Manager (DWM).
-- **🚀 144Hz E-Sports Grade Fluidity:** Built with high-precision `timeBeginPeriod(1)` 1ms system timers and delta-time continuous sub-pixel physics.
-- **⚡ Ultra Lightweight:** 
-  - Binary size: **~145 KB**
-  - RAM usage: **~10 MB**
-  - CPU usage: **< 0.1%**
-- **📊 Real-Time On-Screen FPS Counter:** Displays a clean, toggleable green FPS readout at the top-right corner.
-- **🖥️ Multi-Monitor Aware:** Toggle between Primary Monitor (144Hz lock) and Full Virtual Desktop across multi-monitors on the fly.
-- **🌬️ Natural Wind Sway:** Realistic particle depth, varied fall speeds, and gentle sine-wave horizontal drift.
+`snow-overlay`, Windows masaüstünüze yumuşak, dinlendirici ve sinematik bir kar yağışı getirir. Odak çalmadan veya fare tıklamalarını engellemeden tüm pencerelerin (IDE'ler, tarayıcılar ve Rocket League gibi çerçevesiz tam ekran oyunlar dâhil) üzerinde süzülür.
 
 ---
 
-## ⌨️ Global Hotkeys
+## ✨ Özellikler
 
-| Hotkey | Action |
+- **🎯 %100 Tıklama Geçiren (`WS_EX_TRANSPARENT`):** Fare tıklamaları ve klavye tuşları doğrudan alttaki pencereye geçer. Sıfır giriş gecikmesi, sıfır fare engeli.
+- **🛡️ Anti-Cheat Dostu:** Sıfır DLL enjeksiyonu, sıfır Direct3D/Vulkan kancalaması (hook), sıfır süreç belleği müdahalesi. Oyunlardan tamamen bağımsızdır ve yalnızca Windows Masaüstü Pencere Yöneticisi (DWM) içinde çalışır.
+- **🚀 144 Hz E-Spor Akıcılığı:** Yüksek hassasiyetli `timeBeginPeriod(1)` 1 ms sistem zamanlayıcısı ve delta-time tabanlı kesintisiz alt-piksel fiziğiyle akıcı çizim sunar.
+- **⚡ Ultra Hafif:**
+  - İkili boyut: **~145 KB**
+  - RAM kullanımı: **~10 MB**
+  - CPU kullanımı: **<%0.1**
+- **📊 Ekranda Gerçek Zamanlı FPS Sayacı:** Sağ üst köşede açılıp kapatılabilen net, yeşil FPS göstergesi sunar.
+- **🖥️ Çoklu Monitör Desteği:** Tek kısayolla Birincil Monitör (**144 Hz** kilidi) ile tüm sanal masaüstü (çift ekran) arasında anında geçiş yapabilirsiniz.
+- **🌬️ Doğal Rüzgâr Salınımı:** Gerçekçi derinlik katmanları, farklı düşüş hızları ve yumuşak sinüs dalgası yatay salınım.
+
+---
+
+## ⌨️ Genel Kısayollar
+
+| Kısayol | İşlem |
 |---|---|
-| `Ctrl + Alt + S` | **Toggle Snowfall** (Pause / Resume) |
-| `Ctrl + Alt + F` | **Toggle FPS Counter** (Show / Hide) |
-| `Ctrl + Alt + M` | **Toggle Monitor Mode** (Primary 144Hz vs. All Monitors) |
-| `Ctrl + Alt + Q` | **Quit** application |
+| `Ctrl + Alt + S` | **Kar Yağışını Duraklat / Devam Ettir** |
+| `Ctrl + Alt + F` | **FPS Sayacını Göster / Gizle** |
+| `Ctrl + Alt + M` | **Monitör Modunu Değiştir** (Birincil 144 Hz ↔ Tüm Ekranlar) |
+| `Ctrl + Alt + Q` | Uygulamadan **Çıkış** |
 
-*(You can also press `Ctrl + C` in the console to exit cleanly).*
+*(Konsol penceresinden temiz çıkış için `Ctrl + C` de kullanabilirsiniz).*
 
 ---
 
-## 🛠️ Building & Running
+## 🛠️ Derleme ve Çalıştırma
 
-### Prerequisites
-- [Rust](https://rustup.rs/) (1.80+ recommended)
-- Windows 10 / 11
+### Seçenek 1: Taşınabilir İkili (Portable)
+[**Releases**](https://github.com/herkunftrlx/snow-overlay/releases) sayfasından güncel `snow-overlay.exe` (veya `snow-overlay-windows-x64.zip`) dosyasını indirin ve doğrudan çalıştırın.
 
-### Quick Start
+### Seçenek 2: Kaynak Koddan Derleme
+
+Gereksinimler: [Rust](https://rustup.rs/) ve Windows 10 / 11
+
 ```powershell
-# Clone the repository
-git clone https://github.com/<your-username>/snow-overlay.git
+# Depoyu klonlayın
+git clone https://github.com/herkunftrlx/snow-overlay.git
 cd snow-overlay
 
-# Build with optimizations
+# Optimize edilmiş sürümü derleyin
 cargo build --release
 
-# Run directly
+# Doğrudan çalıştırın
 .\target\release\snow-overlay.exe
 ```
 
-Or simply double-click `run_snow.bat`.
+İsterseniz kısayoldan `run_snow.bat` dosyasına çift tıklayarak da başlatabilirsiniz.
 
 ---
 
-## 🎮 Gaming Notes (Rocket League, Apex, etc.)
-To see the snow over games:
-- Set your game's display mode to **Borderless Windowed**.
-- In Exclusive Fullscreen, Windows bypasses DWM desktop composition. Borderless Windowed allows DWM to composite the transparent snow layer directly over your gameplay.
+## 🎮 Oyun Notları (Rocket League, Apex vb.)
+
+Kar yağışını oyunların üzerinde görebilmek için:
+- Oyununuzun görüntü modunu **Borderless Windowed (Çerçevesiz Tam Ekran / Pencereli Tam Ekran)** olarak ayarlayın.
+- Özel Tam Ekran (*Exclusive Fullscreen*) modunda Windows, DWM masaüstü birleştirmesini devre dışı bırakır; Borderless Windowed modu ise saydam kar katmanının doğrudan oyunun üzerine çizilmesini sağlar.
 
 ---
 
-## 📜 License
-Licensed under the [MIT License](LICENSE).
+## 🔐 Doğrulama (SHA-256 ve Derleme Kanıtı)
+
+Her resmi Windows sürüm ikilisi, doğrudan bu deponun kaynak kodundan GitHub Actions (`windows-latest`) üzerinde derlenir; `SHA256SUMS.txt` dosyası ve kriptografik **GitHub Build Provenance Attestation** ile yayımlanır:
+
+```powershell
+# SHA256SUMS.txt veya GitHub Release tablosundaki değerle karşılaştırın
+Get-FileHash .\snow-overlay.exe -Algorithm SHA256
+
+# İsteğe bağlı: İkili dosyanın bu GitHub deposundan derlendiğini kriptografik olarak doğrulayın
+gh attestation verify .\snow-overlay.exe --repo herkunftrlx/snow-overlay
+```
+
+---
+
+## 📜 Lisans
+
+[MIT Lisansı](LICENSE) altında lisanslanmıştır.

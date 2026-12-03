@@ -110,11 +110,11 @@ unsafe extern "system" fn wnd_proc(
 fn main() {
     println!();
     println!("  ========================================================");
-    println!("     * * *  DENİZ'S 144Hz SNOW OVERLAY + FPS SAYACI  * * *");
+    println!("     * * *  DENİZ 144Hz KAR KATMANI + FPS SAYACI  * * *");
     println!("  ========================================================");
-    println!("  [OK] Ana Ekran 144Hz Kilidi (DWM 60Hz mouse bug'ı çözüldü!)");
+    println!("  [OK] Ana Ekran 144Hz Kilidi (DWM 60Hz fare takılması çözüldü!)");
     println!("  [OK] Gerçek Zamanlı Ekranda FPS Sayacı");
-    println!("  [OK] 1ms High-Precision Timer (timeBeginPeriod)");
+    println!("  [OK] 1 ms Yüksek Hassasiyetli Zamanlayıcı (timeBeginPeriod)");
     println!();
     println!("  KISAYOLLAR:");
     println!("    [Ctrl + Alt + S] : Karı Durdur / Başlat");
@@ -146,7 +146,7 @@ fn main() {
 
         RegisterClassExW(&wc);
 
-        // Default to Primary Monitor (0, 0 to 1920x1080) so DWM doesn't downclock to 60Hz!
+        // DWM'nin 60Hz'e düşmemesi için varsayılan olarak Birincil Monitör (0, 0 -> 1920x1080) kullan!
         let mut dual_mode = false;
         let prim_w = GetSystemMetrics(SM_CXSCREEN);
         let prim_h = GetSystemMetrics(SM_CYSCREEN);
@@ -192,17 +192,17 @@ fn main() {
         ShowWindow(hwnd, SW_SHOW);
         SetWindowPos(hwnd, HWND_TOPMOST, cur_x, cur_y, cur_w, cur_h, SWP_SHOWWINDOW);
 
-        RegisterHotKey(hwnd, HOTKEY_TOGGLE, (MOD_CONTROL | MOD_ALT) as u32, b'S' as u32);
-        RegisterHotKey(hwnd, HOTKEY_QUIT, (MOD_CONTROL | MOD_ALT) as u32, b'Q' as u32);
-        RegisterHotKey(hwnd, HOTKEY_FPS, (MOD_CONTROL | MOD_ALT) as u32, b'F' as u32);
-        RegisterHotKey(hwnd, HOTKEY_MONITOR, (MOD_CONTROL | MOD_ALT) as u32, b'M' as u32);
+        RegisterHotKey(hwnd, HOTKEY_TOGGLE, MOD_CONTROL | MOD_ALT, b'S' as u32);
+        RegisterHotKey(hwnd, HOTKEY_QUIT, MOD_CONTROL | MOD_ALT, b'Q' as u32);
+        RegisterHotKey(hwnd, HOTKEY_FPS, MOD_CONTROL | MOD_ALT, b'F' as u32);
+        RegisterHotKey(hwnd, HOTKEY_MONITOR, MOD_CONTROL | MOD_ALT, b'M' as u32);
 
         let hdc_win = GetDC(hwnd);
         let hdc_mem = CreateCompatibleDC(hdc_win);
 
-        // Allocate bitmap for maximum virtual screen size so switching modes doesn't reallocate
-        let max_w = if virt_w > prim_w { virt_w } else { prim_w };
-        let max_h = if virt_h > prim_h { virt_h } else { prim_h };
+        // Mod geçişlerinde yeniden bellek ayırmamak için bitmap'i en büyük sanal ekran boyutuna göre ayır
+        let max_w = virt_w.max(prim_w);
+        let max_h = virt_h.max(prim_h);
         let hbm_mem = CreateCompatibleBitmap(hdc_win, max_w, max_h);
         let old_hbm = SelectObject(hdc_mem, hbm_mem);
 
@@ -210,14 +210,14 @@ fn main() {
         let old_pen = SelectObject(hdc_mem, null_pen);
 
         let brushes = [
-            CreateSolidBrush(0x00FFFFFF), // Pure white
-            CreateSolidBrush(0x00FFF5EA), // Cool white
-            CreateSolidBrush(0x00FFE2D0), // Ice white
+            CreateSolidBrush(0x00FFFFFF), // Saf beyaz
+            CreateSolidBrush(0x00FFF5EA), // Soğuk beyaz
+            CreateSolidBrush(0x00FFE2D0), // Buz beyazı
         ];
 
-        // Text setup for FPS counter
+        // FPS sayacı için metin ayarları
         SetBkMode(hdc_mem, TRANSPARENT as i32);
-        SetTextColor(hdc_mem, 0x0000FF7F); // Spring green: BGR = 0x7F, 0xFF, 0x00
+        SetTextColor(hdc_mem, 0x0000FF7F); // Bahar yeşili: BGR = 0x7F, 0xFF, 0x00
 
         let mut rng = Rng::new(
             std::time::SystemTime::now()
@@ -238,10 +238,9 @@ fn main() {
         let target_frame_time = Duration::from_nanos(6_944_444); // 144 FPS
         let mut last_instant = Instant::now();
 
-        // FPS measurement variables
+        // FPS ölçüm değişkenleri
         let mut frame_count: u32 = 0;
         let mut fps_timer = Instant::now();
-        let mut displayed_fps: u32 = 144;
         let mut fps_wide_str = to_wide("144 FPS ❄");
 
         println!("  Kar yağışı 144Hz ana ekranda başlatıldı! ❄️");
@@ -254,7 +253,7 @@ fn main() {
             frame_count += 1;
             let fps_elapsed = fps_timer.elapsed();
             if fps_elapsed >= Duration::from_millis(500) {
-                displayed_fps = (frame_count as f32 / fps_elapsed.as_secs_f32()).round() as u32;
+                let displayed_fps = (frame_count as f32 / fps_elapsed.as_secs_f32()).round() as u32;
                 frame_count = 0;
                 fps_timer = Instant::now();
                 fps_wide_str = to_wide(&format!("{} FPS ❄", displayed_fps));
@@ -273,9 +272,9 @@ fn main() {
                             if !active {
                                 PatBlt(hdc_mem, 0, 0, cur_w, cur_h, BLACKNESS);
                                 BitBlt(hdc_win, 0, 0, cur_w, cur_h, hdc_mem, 0, 0, SRCCOPY);
-                                println!("  [INFO] Duraklatıldı.");
+                                println!("  [BİLGİ] Duraklatıldı.");
                             } else {
-                                println!("  [INFO] Devam ediyor ❄️");
+                                println!("  [BİLGİ] Devam ediyor ❄️");
                             }
                         }
                         HOTKEY_QUIT => {
@@ -284,7 +283,7 @@ fn main() {
                         }
                         HOTKEY_FPS => {
                             show_fps = !show_fps;
-                            println!("  [INFO] FPS sayacı: {}", if show_fps { "Açık" } else { "Kapalı" });
+                            println!("  [BİLGİ] FPS sayacı: {}", if show_fps { "Açık" } else { "Kapalı" });
                         }
                         HOTKEY_MONITOR => {
                             dual_mode = !dual_mode;
@@ -293,16 +292,16 @@ fn main() {
                                 cur_y = virt_y;
                                 cur_w = virt_w;
                                 cur_h = virt_h;
-                                println!("  [INFO] Mod: Çift Ekran ({}x{})", cur_w, cur_h);
+                                println!("  [BİLGİ] Mod: Çift Ekran ({}x{})", cur_w, cur_h);
                             } else {
                                 cur_x = 0;
                                 cur_y = 0;
                                 cur_w = prim_w;
                                 cur_h = prim_h;
-                                println!("  [INFO] Mod: 144Hz Ana Ekran ({}x{})", cur_w, cur_h);
+                                println!("  [BİLGİ] Mod: 144Hz Ana Ekran ({}x{})", cur_w, cur_h);
                             }
                             SetWindowPos(hwnd, HWND_TOPMOST, cur_x, cur_y, cur_w, cur_h, SWP_SHOWWINDOW);
-                            // Respawn flakes for new dimensions
+                            // Kar tanelerini yeni ekran boyutlarına göre yeniden dağıt
                             flakes = (0..flake_count)
                                 .map(|_| Snowflake::random(cur_w as f32, cur_h as f32, &mut rng, true))
                                 .collect();
@@ -340,7 +339,7 @@ fn main() {
                     Ellipse(hdc_mem, cx - r, cy - r, cx + r, cy + r);
                 }
 
-                // Render On-Screen FPS Counter at top-right
+                // Sağ üst köşede ekran içi FPS sayacını çiz
                 if show_fps {
                     let fps_x = cur_w - 95;
                     let fps_y = 12;
@@ -356,7 +355,7 @@ fn main() {
                 BitBlt(hdc_win, 0, 0, cur_w, cur_h, hdc_mem, 0, 0, SRCCOPY);
             }
 
-            // Hybrid sleep for rock-solid 144.0 FPS frame pacing
+            // Kararlı 144.0 FPS kare zamanlaması için hibrit uyku (uyku + spin)
             let target_time = frame_start + target_frame_time;
             let now = Instant::now();
             if target_time > now {

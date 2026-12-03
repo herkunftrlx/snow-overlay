@@ -1,0 +1,101 @@
+name: Windows Taşınabilir İkiliyi Derle ve Yayınla
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  build-windows:
+    name: Windows x64 Taşınabilir EXE Derleme
+    runs-on: windows-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Rust Stable araç zincirini kur
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Birim test paketini çalıştır
+        run: cargo test
+
+      - name: Optimize edilmiş Release ikilisini derle
+        run: cargo build --release
+
+      - name: Taşınabilir arşivi paketle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist
+          Copy-Item target/release/snow-overlay.exe dist/snow-overlay.exe
+          Copy-Item run_snow.bat dist/run_snow.bat
+          Copy-Item README.md dist/README.md
+          Copy-Item LICENSE dist/LICENSE
+          Compress-Archive -Path dist/* -DestinationPath snow-overlay-windows-x64.zip -Force
+
+      - name: SHA-256 özetlerini hesapla
+        id: checksums
+        shell: pwsh
+        run: |
+          $exeHash = (Get-FileHash "target/release/snow-overlay.exe" -Algorithm SHA256).Hash.ToUpperInvariant()
+          $zipHash = (Get-FileHash "snow-overlay-windows-x64.zip" -Algorithm SHA256).Hash.ToUpperInvariant()
+          $content = "$exeHash  snow-overlay.exe`n$zipHash  snow-overlay-windows-x64.zip`n"
+          [System.IO.File]::WriteAllText((Join-Path $PWD "SHA256SUMS.txt"), $content, [System.Text.UTF8Encoding]::new($false))
+          "exe_sha256=$exeHash" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "zip_sha256=$zipHash" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          Write-Host "snow-overlay.exe SHA-256: $exeHash"
+          Write-Host "snow-overlay-windows-x64.zip SHA-256: $zipHash"
+
+      - name: Derleme Kanıtı (Build Provenance) oluştur
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            target/release/snow-overlay.exe
+            snow-overlay-windows-x64.zip
+
+      - name: Derleme çıktılarını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: snow-overlay-windows-x64
+          path: |
+            target/release/snow-overlay.exe
+            snow-overlay-windows-x64.zip
+            SHA256SUMS.txt
+
+      - name: GitHub Sürümü (Release) oluştur veya güncelle
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.1.0' }}
+          name: "❄️ snow-overlay ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.1.0' }} — 144 Hz Masaüstü Kar Yağışı Katmanı (Windows x64)"
+          body: |
+            ### ❄️ snow-overlay (Taşınabilir Windows x64)
+            - **%100 Tıklama Geçiren (`WS_EX_TRANSPARENT`):** Fare tıklamalarını ve klavye girişlerini altındaki oyuna veya pencereye gecikmesiz geçirir, odak çalmaz.
+            - **Anti-Cheat Dostu:** Sıfır DLL enjeksiyonu ve sıfır Direct3D/Vulkan kancalaması (hook); yalnızca Windows DWM katmanı içinde çalışır.
+            - **144 Hz Birincil Monitör Koruması:** `timeBeginPeriod(1)` 1 ms hassas zamanlayıcı ile alt-piksel fizik motoru ve DWM 60 Hz düşüşüne karşı birincil monitör kilidi.
+            - **Gerçek Zamanlı FPS Sayacı ve Çoklu Monitör Desteği:** Sağ üstte açılıp kapatılabilen canlı FPS göstergesi ve tek kısayolla (`Ctrl+Alt+M`) çift ekran geçişi.
+
+            ### 🔐 SHA-256 Doğrulama
+            GitHub Actions (`windows-latest`) üzerinde doğrudan kaynak koddan derlenmiş ve kriptografik Derleme Kanıtı (Build Provenance Attestation) ile imzalanmıştır.
+
+            | Dosya | SHA-256 |
+            |---|---|
+            | `snow-overlay.exe` | `${{ steps.checksums.outputs.exe_sha256 }}` |
+            | `snow-overlay-windows-x64.zip` | `${{ steps.checksums.outputs.zip_sha256 }}` |
+
+            ```powershell
+            # İndirdiğiniz dosyanın SHA-256 özetini kontrol edin
+            Get-FileHash .\snow-overlay.exe -Algorithm SHA256
+            # İsteğe bağlı: Dosyanın bu GitHub deposundan derlendiğini kriptografik olarak doğrulayın
+            gh attestation verify .\snow-overlay.exe --repo ${{ github.repository }}
+            ```
+          files: |
+            target/release/snow-overlay.exe
+            snow-overlay-windows-x64.zip
+            SHA256SUMS.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
